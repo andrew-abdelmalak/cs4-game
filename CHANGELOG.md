@@ -7,6 +7,13 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+### Added
+
+- Swing desktop GUI (`views`, `controller`) built on the unchanged engine, written in 2026. The original themed course GUI source was lost, so this is a new implementation. Sprites are drawn in code.
+- Runnable jar: `mvn package` sets `Main-Class` to `views.GuiMain` and bundles `heroes.csv`.
+- Headless controller tests (`tests.GameControllerTest`).
+- `THIRD_PARTY.md`.
+
 ## [1.1.0] - 2026-11-14
 
 ### Added

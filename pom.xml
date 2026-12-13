@@ -29,6 +29,15 @@
     <build>
         <sourceDirectory>src</sourceDirectory>
         <testSourceDirectory>src</testSourceDirectory>
+        <resources>
+            <!-- heroes.csv lets the jar run from any folder -->
+            <resource>
+                <directory>${project.basedir}</directory>
+                <includes>
+                    <include>heroes.csv</include>
+                </includes>
+            </resource>
+        </resources>
 
         <plugins>
             <plugin>
@@ -68,6 +77,19 @@
                         <include>tests/*Tests.java</include>
                         <include>tests/*Test.java</include>
                     </includes>
+                </configuration>
+            </plugin>
+
+            <plugin>
+                <groupId>org.apache.maven.plugins</groupId>
+                <artifactId>maven-jar-plugin</artifactId>
+                <version>3.4.2</version>
+                <configuration>
+                    <archive>
+                        <manifest>
+                            <mainClass>views.GuiMain</mainClass>
+                        </manifest>
+                    </archive>
                 </configuration>
             </plugin>
 
