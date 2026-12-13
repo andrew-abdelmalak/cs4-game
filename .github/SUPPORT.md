@@ -16,4 +16,4 @@ Follow [SECURITY.md](SECURITY.md).
 
 ## What we do not support
 
-This repository implements Milestones 1 and 2 (engine model, rules, and console runner) of the GUC CSEN 401 project. Graphical desktop UI (Swing/JavaFX) is not part of this repository.
+This repository implements the core game engine (model, rules, and console runner) of the undergraduate Java OOP project. Graphical desktop UI (Swing/JavaFX) is not part of this repository.

@@ -9,7 +9,7 @@
     <packaging>jar</packaging>
 
     <name>cs4-game</name>
-    <description>Turn-based zombie survival game engine in Java 17 (CSEN 401)</description>
+    <description>Turn-based zombie survival game engine in Java 17</description>
 
     <properties>
         <project.build.sourceEncoding>UTF-8</project.build.sourceEncoding>
