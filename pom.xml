@@ -5,7 +5,7 @@
 
     <groupId>io.github.andrew-abdelmalak</groupId>
     <artifactId>cs4-game</artifactId>
-    <version>1.0.0</version>
+    <version>1.1.0</version>
     <packaging>jar</packaging>
 
     <name>cs4-game</name>
