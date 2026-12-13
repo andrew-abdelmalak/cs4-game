@@ -45,6 +45,11 @@ jobs:
       - if: github.event_name != 'pull_request'
         uses: actions/configure-pages@45bfe0192ca1faeb007ade9deae92b16b8254a0d # v6.0.0
 
+      - name: DIAG
+        run: |
+          mvn -B -q -Pteavm dependency:resolve -DincludeArtifactIds=teavm-classlib || true
+          unzip -l ~/.m2/repository/org/teavm/teavm-classlib/0.16.0/teavm-classlib-0.16.0.jar | grep -i 'awt\|TObject.class\|classlib/java/awt' | head -20
+
       - name: Build tests and TeaVM browser module
         run: mvn -B -Pteavm clean package
 
