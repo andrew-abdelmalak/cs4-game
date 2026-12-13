@@ -30,7 +30,7 @@ public final class Theme {
     public static final Color MOSS = new Color(0x3f6b4f);
     public static final Color RUST = new Color(0xb4553a);
     public static final Color AMBER = new Color(0xd9a441);
-    public static final Color FOG = new Color(0x0b100d);
+    public static final Color FOG = new Color(0x060906);
 
     public static final Font FONT_TITLE = new Font(Font.SANS_SERIF, Font.BOLD, 28);
     public static final Font FONT_SUBTITLE = new Font(Font.SANS_SERIF, Font.PLAIN, 14);
