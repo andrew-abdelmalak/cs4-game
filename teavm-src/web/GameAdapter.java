@@ -231,8 +231,7 @@ public final class GameAdapter {
             }
             Hero hero = Game.heroes.get(i);
             Point location = hero.getLocation();
-            json.append('{');
-            appendString(json, "name", hero.getName());
+            json.append("{\"name\":\"").append(escape(hero.getName())).append('"');
             appendString(json, "className", className(hero));
             appendNumber(json, "x", location == null ? -1 : location.x);
             appendNumber(json, "y", location == null ? -1 : location.y);
@@ -255,8 +254,7 @@ public final class GameAdapter {
                 }
                 firstCell = false;
                 Cell cell = Game.map[row][column];
-                json.append('{');
-                appendNumber(json, "x", row);
+                json.append("{\"x\":").append(row);
                 appendNumber(json, "y", column);
                 appendBoolean(json, "visible", cell != null && cell.isVisible());
                 appendString(json, "kind", kind(cell));
