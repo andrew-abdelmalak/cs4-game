@@ -1,5 +1,5 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="1280" height="640" viewBox="0 0 1280 640" role="img" aria-labelledby="title desc">
-  <title id="title">cs4-game: The Last of Us: Legacy</title>
+  <title id="title">The Last of Us: Legacy</title>
   <desc id="desc">Turn-based Java 17 survival game engine on a 15x15 fog-of-war grid with 299 JUnit 4 tests.</desc>
 
   <rect width="1280" height="640" fill="#0F172A"/>
@@ -39,7 +39,7 @@
   <!-- Title & Tagline (inside 80px safe margin) -->
   <text x="80" y="190"
         font-family="ui-sans-serif, system-ui, -apple-system, 'Segoe UI', Roboto, Arial, sans-serif"
-        font-size="88" font-weight="800" fill="#F8FAFC">cs4-game</text>
+        font-size="88" font-weight="800" fill="#F8FAFC">The Last of Us: Legacy</text>
 
   <text font-family="ui-sans-serif, system-ui, -apple-system, 'Segoe UI', Roboto, Arial, sans-serif"
         font-size="38" font-weight="400" fill="#CBD5E1">
@@ -54,5 +54,5 @@
 
   <text x="80" y="544"
         font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace"
-        font-size="26" fill="#22C55E">github.com/andrew-abdelmalak/cs4-game</text>
+        font-size="26" fill="#22C55E">github.com/andrew-abdelmalak/last-of-us-legacy</text>
 </svg>

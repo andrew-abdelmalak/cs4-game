@@ -1,5 +1,5 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="880" height="420" viewBox="0 0 880 420" role="img" aria-labelledby="arch-title arch-desc">
-  <title id="arch-title">cs4-game Package Architecture (Light)</title>
+  <title id="arch-title">Package Architecture (Light)</title>
   <desc id="arch-desc">Four-package Java OOP architecture showing engine driving model.characters, model.world, model.collectibles, and exceptions.</desc>
   <rect width="880" height="420" rx="12" fill="#ffffff"/>
   <rect x="1" y="1" width="878" height="418" rx="11" fill="none" stroke="#e2e8f0" stroke-width="2"/>

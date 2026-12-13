@@ -3,16 +3,16 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>The Last of Us: Legacy | cs4-game</title>
+  <title>The Last of Us: Legacy</title>
   <meta name="description" content="Play the real Java game engine compiled to JavaScript with TeaVM. Explore its 15 by 15 fog-of-war board, hero classes, and turn rules.">
-  <meta property="og:title" content="The Last of Us: Legacy | cs4-game">
+  <meta property="og:title" content="The Last of Us: Legacy">
   <meta property="og:description" content="A playable Java 17 turn-based survival engine with a 15 by 15 fog-of-war board.">
   <meta property="og:image" content="assets/social-preview.png">
   <meta name="theme-color" content="#13251d">
   <script>
     (function () {
       var saved = null;
-      try { saved = localStorage.getItem('cs4-theme'); } catch (ignored) {}
+      try { saved = localStorage.getItem('loul-theme'); } catch (ignored) {}
       document.documentElement.dataset.theme = saved === 'light' || saved === 'dark'
         ? saved
         : (matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light');
@@ -198,7 +198,7 @@
   <a class="skip" href="#play">Skip to the playable board</a>
   <header class="site-header">
     <div class="wrap nav">
-      <a class="brand" href="#top"><span class="brand-mark" aria-hidden="true">CS</span><span>cs4-game</span></a>
+      <a class="brand" href="#top"><span class="brand-mark" aria-hidden="true">LL</span><span>Last of Us: Legacy</span></a>
       <nav aria-label="Page sections">
         <ul class="nav-links">
           <li><a href="#play">Play</a></li>
@@ -227,7 +227,7 @@
           </div>
           <div class="button-row">
             <a class="button primary" href="#play">Start a game</a>
-            <a class="button" href="https://github.com/andrew-abdelmalak/cs4-game">View the repository</a>
+            <a class="button" href="https://github.com/andrew-abdelmalak/last-of-us-legacy">View the repository</a>
           </div>
           <p class="engine-note"><strong>What is real:</strong> the board state and actions call the unchanged Java engine compiled to JavaScript with TeaVM. <strong>What is new:</strong> this HTML interface and its thin browser adapter. If the generated module is not present, the board switches to a clearly labelled recording of the Java <code>--demo</code> run.</p>
         </div>
@@ -396,8 +396,8 @@ mvn -Pteavm clean package</code></pre>
         </div>
         <div>
           <h3>Run the repository yourself</h3>
-          <pre><code>git clone https://github.com/andrew-abdelmalak/cs4-game.git
-cd cs4-game
+          <pre><code>git clone https://github.com/andrew-abdelmalak/last-of-us-legacy.git
+cd last-of-us-legacy
 mvn clean test
 mvn -q exec:java -Dexec.args="--demo"
 mvn -Pteavm clean package</code></pre>
@@ -408,7 +408,7 @@ mvn -Pteavm clean package</code></pre>
   </main>
 
   <footer>
-    <div class="wrap">The Last of Us: Legacy · cs4-game · <a href="https://github.com/andrew-abdelmalak/cs4-game">Source on GitHub</a> · MIT License</div>
+    <div class="wrap">The Last of Us: Legacy · <a href="https://github.com/andrew-abdelmalak/last-of-us-legacy">Source on GitHub</a> · MIT License</div>
   </footer>
 
   <script src="assets/recorded-run.js"></script>

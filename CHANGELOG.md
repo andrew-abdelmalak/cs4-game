@@ -33,6 +33,6 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 - Initial published release of *The Last of Us: Legacy* Java game engine (`engine`, `exceptions`, `model.characters`, `model.collectibles`, `model.world`) with `heroes.csv` and course test suites (`M1PublicTests`, `M2PublicTests`).
 
-[Unreleased]: https://github.com/andrew-abdelmalak/cs4-game/compare/v1.1.0...HEAD
-[1.1.0]: https://github.com/andrew-abdelmalak/cs4-game/compare/v1.0.0...v1.1.0
-[1.0.0]: https://github.com/andrew-abdelmalak/cs4-game/releases/tag/v1.0.0
+[Unreleased]: https://github.com/andrew-abdelmalak/last-of-us-legacy/compare/v1.1.0...HEAD
+[1.1.0]: https://github.com/andrew-abdelmalak/last-of-us-legacy/compare/v1.0.0...v1.1.0
+[1.0.0]: https://github.com/andrew-abdelmalak/last-of-us-legacy/releases/tag/v1.0.0

@@ -1,9 +1,9 @@
-# cs4-game (The Last of Us: Legacy)
+# The Last of Us: Legacy
 
 A turn-based zombie survival game engine in Java 17 with a 15 × 15 fog-of-war grid, three hero classes, a terminal runner, and 299 JUnit 4 tests.
 
-[![Build](https://github.com/andrew-abdelmalak/cs4-game/actions/workflows/build.yml/badge.svg)](https://github.com/andrew-abdelmalak/cs4-game/actions/workflows/build.yml)
-[![CodeQL](https://github.com/andrew-abdelmalak/cs4-game/actions/workflows/codeql.yml/badge.svg)](https://github.com/andrew-abdelmalak/cs4-game/actions/workflows/codeql.yml)
+[![Build](https://github.com/andrew-abdelmalak/last-of-us-legacy/actions/workflows/build.yml/badge.svg)](https://github.com/andrew-abdelmalak/last-of-us-legacy/actions/workflows/build.yml)
+[![CodeQL](https://github.com/andrew-abdelmalak/last-of-us-legacy/actions/workflows/codeql.yml/badge.svg)](https://github.com/andrew-abdelmalak/last-of-us-legacy/actions/workflows/codeql.yml)
 [![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](LICENSE)
 
 We built the core engine as a two-person team (**Andrew Abdelmalak** and **Youssef Ramy Farid**) for an undergraduate Java object-oriented programming project at the German University in Cairo (Spring 2023), then added a Maven build, a terminal demo runner, and gameplay tests for portfolio sharing.
@@ -15,8 +15,8 @@ Prerequisites: Java 17 (JDK 17 or later) and Apache Maven 3.9+.
 Run the full 299-test JUnit 4 suite:
 
 ```bash
-git clone https://github.com/andrew-abdelmalak/cs4-game.git
-cd cs4-game
+git clone https://github.com/andrew-abdelmalak/last-of-us-legacy.git
+cd last-of-us-legacy
 mvn clean test
 ```
 
