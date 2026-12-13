@@ -1,0 +1,417 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>The Last of Us: Legacy | cs4-game</title>
+  <meta name="description" content="Play the real Java game engine compiled to JavaScript with TeaVM. Explore its 15 by 15 fog-of-war board, hero classes, and turn rules.">
+  <meta property="og:title" content="The Last of Us: Legacy | cs4-game">
+  <meta property="og:description" content="A playable Java 17 turn-based survival engine with a 15 by 15 fog-of-war board.">
+  <meta property="og:image" content="assets/social-preview.png">
+  <meta name="theme-color" content="#13251d">
+  <script>
+    (function () {
+      var saved = null;
+      try { saved = localStorage.getItem('cs4-theme'); } catch (ignored) {}
+      document.documentElement.dataset.theme = saved === 'light' || saved === 'dark'
+        ? saved
+        : (matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light');
+    }());
+  </script>
+  <style>
+    :root {
+      color-scheme: light;
+      --bg: #f3f5f0;
+      --surface: #ffffff;
+      --surface-2: #e7eee8;
+      --ink: #152019;
+      --muted: #53645a;
+      --line: #c5d2c7;
+      --accent: #18734b;
+      --accent-strong: #0d5635;
+      --accent-soft: #d8f1df;
+      --danger: #b52b28;
+      --danger-soft: #f8dfdc;
+      --gold: #a96700;
+      --gold-soft: #fff0c7;
+      --fog: #20342a;
+      --shadow: 0 18px 50px rgba(24, 53, 37, .12);
+      --mono: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+      --sans: Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      --radius: 14px;
+    }
+    :root[data-theme="dark"] {
+      color-scheme: dark;
+      --bg: #0f1712;
+      --surface: #17231b;
+      --surface-2: #203126;
+      --ink: #eff6ef;
+      --muted: #b3c4b6;
+      --line: #344a39;
+      --accent: #61d993;
+      --accent-strong: #9bf0b7;
+      --accent-soft: #173f2a;
+      --danger: #ff8177;
+      --danger-soft: #4d2522;
+      --gold: #f0bd58;
+      --gold-soft: #483719;
+      --fog: #0b120d;
+      --shadow: 0 18px 50px rgba(0, 0, 0, .28);
+    }
+    *, *::before, *::after { box-sizing: border-box; }
+    html { scroll-behavior: smooth; scroll-padding-top: 72px; }
+    body { margin: 0; background: var(--bg); color: var(--ink); font: 1rem/1.55 var(--sans); }
+    a { color: var(--accent-strong); text-underline-offset: .18em; }
+    a:hover { color: var(--accent); }
+    button { font: inherit; }
+    :focus-visible { outline: 3px solid var(--gold); outline-offset: 3px; }
+    code, kbd, pre, .mono { font-family: var(--mono); }
+    code { font-size: .9em; overflow-wrap: anywhere; }
+    h1, h2, h3 { line-height: 1.1; letter-spacing: -.025em; text-wrap: balance; }
+    h1 { font-size: clamp(2.35rem, 6vw, 5.2rem); margin: 0 0 1rem; max-width: 10ch; }
+    h2 { font-size: clamp(1.8rem, 4vw, 3rem); margin: 0 0 1rem; }
+    h3 { margin: 0 0 .65rem; }
+    p { margin: 0 0 1rem; }
+    .skip { position: absolute; left: 1rem; top: -5rem; z-index: 20; padding: .7rem 1rem; border-radius: 8px; background: var(--gold); color: #1b1506; font-weight: 800; }
+    .skip:focus { top: 1rem; }
+    .wrap { width: min(1180px, calc(100% - 2rem)); margin: 0 auto; }
+    .site-header { position: sticky; top: 0; z-index: 10; border-bottom: 1px solid var(--line); background: color-mix(in srgb, var(--bg) 92%, transparent); backdrop-filter: blur(14px); }
+    .nav { min-height: 60px; display: flex; align-items: center; gap: 1rem; }
+    .brand { color: var(--ink); font: 700 .9rem var(--mono); text-decoration: none; letter-spacing: -.03em; margin-right: auto; }
+    .brand-mark { display: inline-grid; place-items: center; width: 1.8rem; height: 1.8rem; margin-right: .5rem; border-radius: 5px; background: var(--accent); color: #07180e; }
+    .nav-links { display: flex; flex-wrap: wrap; gap: .75rem 1rem; list-style: none; margin: 0; padding: 0; font-size: .9rem; }
+    .nav-links a { color: var(--muted); text-decoration: none; }
+    .nav-links a:hover { color: var(--ink); text-decoration: underline; }
+    .theme { display: inline-flex; align-items: center; gap: .4rem; min-height: 40px; border: 1px solid var(--line); border-radius: 999px; background: var(--surface); color: var(--ink); padding: .35rem .7rem; cursor: pointer; touch-action: manipulation; }
+    .theme:hover { border-color: var(--accent); }
+    .hero { padding: clamp(2rem, 5vw, 5rem) 0 3rem; }
+    .hero-grid { display: grid; grid-template-columns: minmax(250px, .75fr) minmax(0, 1.25fr); gap: clamp(1.5rem, 4vw, 4rem); align-items: start; }
+    .eyebrow { display: inline-block; margin-bottom: 1rem; color: var(--accent-strong); font: 700 .75rem var(--mono); letter-spacing: .08em; text-transform: uppercase; }
+    .lede { color: var(--muted); font-size: clamp(1.05rem, 2vw, 1.25rem); max-width: 58ch; }
+    .kpis { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: .65rem; margin: 1.5rem 0; }
+    .kpi { padding: .85rem; border: 1px solid var(--line); border-radius: 10px; background: var(--surface); }
+    .kpi strong { display: block; font: 700 1.35rem var(--mono); color: var(--accent-strong); }
+    .kpi span { display: block; color: var(--muted); font-size: .82rem; }
+    .button-row { display: flex; flex-wrap: wrap; gap: .6rem; margin-top: 1.25rem; }
+    .button, .control { display: inline-flex; align-items: center; justify-content: center; min-height: 44px; border: 1px solid var(--line); border-radius: 9px; background: var(--surface); color: var(--ink); padding: .55rem .8rem; cursor: pointer; text-decoration: none; touch-action: manipulation; }
+    .button:hover, .control:hover:not(:disabled) { border-color: var(--accent); background: var(--accent-soft); }
+    .button.primary, .control.primary { border-color: var(--accent); background: var(--accent); color: #06170d; font-weight: 800; }
+    .button.primary:hover, .control.primary:hover:not(:disabled) { background: var(--accent-strong); color: #fff; }
+    .engine-note { margin-top: 1.5rem; padding: 1rem; border-left: 4px solid var(--gold); border-radius: 8px; background: var(--gold-soft); color: var(--ink); font-size: .9rem; }
+    .engine-note strong { color: var(--gold); }
+    .play-card { overflow: hidden; border: 1px solid var(--line); border-radius: var(--radius); background: var(--surface); box-shadow: var(--shadow); }
+    .play-head { display: flex; flex-wrap: wrap; justify-content: space-between; gap: .75rem; padding: 1rem 1.1rem; border-bottom: 1px solid var(--line); background: var(--surface-2); }
+    .play-head h2 { margin: 0; font-size: 1.1rem; letter-spacing: -.01em; }
+    .status { display: inline-flex; align-items: center; gap: .4rem; color: var(--muted); font: .75rem var(--mono); }
+    .status::before { content: ""; width: .6rem; height: .6rem; border-radius: 50%; background: var(--gold); }
+    .status.real::before { background: var(--accent); }
+    .play-body { display: grid; grid-template-columns: minmax(0, 1fr) minmax(210px, .65fr); gap: 1rem; padding: 1rem; }
+    .board-shell { min-width: 0; }
+    .board { display: grid; grid-template-columns: repeat(15, minmax(0, 1fr)); gap: 2px; width: min(100%, 540px); aspect-ratio: 1; margin: 0 auto; padding: 3px; border: 1px solid var(--line); border-radius: 10px; background: var(--fog); }
+    .cell { min-width: 0; min-height: 0; border: 0; border-radius: 3px; background: var(--surface-2); color: var(--muted); font: 700 clamp(.55rem, 1.6vw, .85rem) var(--mono); cursor: pointer; }
+    .cell.fog { background: var(--fog); color: transparent; }
+    .cell.hero { background: var(--accent); color: #06170d; }
+    .cell.zombie { background: var(--danger-soft); color: var(--danger); }
+    .cell.vaccine { background: #d5f1ed; color: #087c70; }
+    .cell.supply { background: var(--gold-soft); color: var(--gold); }
+    .cell.trap { background: repeating-linear-gradient(135deg, var(--surface-2), var(--surface-2) 4px, var(--line) 4px, var(--line) 5px); color: var(--muted); }
+    :root[data-theme="dark"] .cell.vaccine { background: #17453f; }
+    .cell.target { box-shadow: inset 0 0 0 3px var(--gold); }
+    .cell:hover { filter: brightness(1.08); }
+    .legend { display: flex; flex-wrap: wrap; justify-content: center; gap: .45rem .8rem; margin: .75rem 0 0; color: var(--muted); font-size: .78rem; }
+    .legend b { font-family: var(--mono); color: var(--ink); }
+    .reveal { min-height: 32px; padding: .25rem .5rem; border: 1px solid var(--line); border-radius: 7px; background: var(--surface); color: var(--ink); cursor: pointer; font-size: .76rem; }
+    .reveal:hover { border-color: var(--accent); background: var(--accent-soft); }
+    .hud { display: grid; gap: .65rem; align-content: start; }
+    .hud-box, .log-box, .hero-picker { padding: .8rem; border: 1px solid var(--line); border-radius: 10px; background: var(--surface-2); }
+    .hud-grid { display: grid; grid-template-columns: 1fr auto; gap: .25rem .65rem; font-size: .82rem; }
+    .hud-grid dt { color: var(--muted); }
+    .hud-grid dd { margin: 0; font: 700 .8rem var(--mono); text-align: right; }
+    .controls { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: .4rem; }
+    .control { min-height: 42px; padding: .4rem .25rem; font-size: .8rem; }
+    .control:disabled { cursor: not-allowed; opacity: .45; }
+    .control-wide { grid-column: 1 / -1; }
+    .log-box { min-height: 150px; max-height: 220px; overflow: auto; background: #0d1710; color: #d9f3df; }
+    .log-box p { margin: 0 0 .45rem; font: .75rem/1.45 var(--mono); overflow-wrap: anywhere; }
+    .log-box p:last-child { margin-bottom: 0; color: #9bf0b7; }
+    .hero-picker { display: flex; flex-wrap: wrap; gap: .35rem; }
+    .hero-picker h3 { width: 100%; font-size: .85rem; }
+    .hero-choice { min-height: 34px; border: 1px solid var(--line); border-radius: 7px; background: var(--surface); color: var(--ink); padding: .3rem .45rem; cursor: pointer; font: .72rem var(--mono); }
+    .hero-choice[aria-pressed="true"] { border-color: var(--accent); background: var(--accent-soft); }
+    .hero-choice:disabled { opacity: .5; cursor: not-allowed; }
+    .record-controls { display: none; flex-wrap: wrap; gap: .45rem; margin-top: .7rem; }
+    .record-controls.visible { display: flex; }
+    .mini-note { margin: .65rem 0 0; color: var(--muted); font-size: .78rem; }
+    section { padding: clamp(3.5rem, 8vw, 7rem) 0; border-top: 1px solid var(--line); }
+    .section-grid { display: grid; grid-template-columns: minmax(0, .8fr) minmax(0, 1.2fr); gap: 2rem 4rem; align-items: start; }
+    .section-grid > * { min-width: 0; }
+    .rule-list { padding-left: 1.2rem; margin: 1rem 0; }
+    .rule-list li { margin: .5rem 0; }
+    .table-wrap { overflow-x: auto; border: 1px solid var(--line); border-radius: 10px; background: var(--surface); }
+    table { width: 100%; min-width: 560px; border-collapse: collapse; font-size: .88rem; }
+    th, td { padding: .65rem .75rem; border-bottom: 1px solid var(--line); text-align: left; vertical-align: top; }
+    th { background: var(--surface-2); color: var(--muted); font: 700 .72rem var(--mono); text-transform: uppercase; }
+    tr:last-child td { border-bottom: 0; }
+    .num { text-align: right; font-family: var(--mono); font-variant-numeric: tabular-nums; }
+    .diagram { width: 100%; height: auto; border: 1px solid var(--line); border-radius: 10px; background: var(--surface); }
+    .diagram-dark { display: none; }
+    :root[data-theme="dark"] .diagram-light { display: none; }
+    :root[data-theme="dark"] .diagram-dark { display: block; }
+    .architecture-grid { display: grid; gap: 1rem; }
+    .code-card { padding: 1rem; border: 1px solid var(--line); border-radius: 10px; background: var(--surface); }
+    pre { margin: 0; padding: 1rem; overflow-x: auto; border-radius: 9px; background: var(--surface-2); color: var(--ink); font-size: .82rem; }
+    .honesty { padding: 1rem 1.1rem; border: 1px solid var(--gold); border-radius: 10px; background: var(--gold-soft); }
+    .team { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1rem; margin-top: 1.5rem; }
+    .person { padding-top: .8rem; border-top: 2px solid var(--accent); }
+    .person strong { display: block; font-size: 1.1rem; }
+    .person span { color: var(--muted); font-size: .9rem; }
+    footer { padding: 2rem 0 3rem; color: var(--muted); font-size: .86rem; }
+    @media (max-width: 920px) {
+      .hero-grid, .section-grid { grid-template-columns: 1fr; }
+      .play-body { grid-template-columns: minmax(0, 1fr) minmax(230px, .7fr); }
+    }
+    @media (max-width: 700px) {
+      .nav { flex-wrap: wrap; padding: .65rem 0; }
+      .nav-links { order: 3; width: 100%; overflow-x: auto; flex-wrap: nowrap; padding-bottom: .15rem; }
+      .play-body { grid-template-columns: 1fr; }
+      .board { width: min(100%, 520px); }
+      .hud { grid-template-columns: 1fr; }
+      .team { grid-template-columns: 1fr; }
+    }
+    @media (max-width: 420px) {
+      .wrap { width: min(100% - 1rem, 1180px); }
+      h1 { font-size: 2.55rem; }
+      .kpis { gap: .4rem; }
+      .kpi { padding: .65rem; }
+      .kpi strong { font-size: 1.05rem; }
+      .kpi span { font-size: .73rem; }
+      .play-head, .play-body { padding: .7rem; }
+      .board { gap: 1px; padding: 2px; }
+      .cell { border-radius: 2px; font-size: .58rem; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after { scroll-behavior: auto !important; transition: none !important; animation: none !important; }
+    }
+  </style>
+</head>
+<body>
+  <a class="skip" href="#play">Skip to the playable board</a>
+  <header class="site-header">
+    <div class="wrap nav">
+      <a class="brand" href="#top"><span class="brand-mark" aria-hidden="true">CS</span><span>cs4-game</span></a>
+      <nav aria-label="Page sections">
+        <ul class="nav-links">
+          <li><a href="#play">Play</a></li>
+          <li><a href="#rules">Rules</a></li>
+          <li><a href="#architecture">Architecture</a></li>
+          <li><a href="#validation">Validation</a></li>
+          <li><a href="#team">Team</a></li>
+        </ul>
+      </nav>
+      <button class="theme" id="theme" type="button" aria-label="Switch theme">Dark</button>
+    </div>
+  </header>
+
+  <main id="top">
+    <section class="hero" aria-labelledby="title">
+      <div class="wrap hero-grid">
+        <div>
+          <span class="eyebrow">Java 17 · object-oriented engine · browser slice</span>
+          <h1 id="title">Play the real game engine.</h1>
+          <p class="lede">We built <em>The Last of Us: Legacy</em> as a two-person Java project. Choose a hero, move through a 15 by 15 fog-of-war board, and use the same turn rules the repository tests.</p>
+          <div class="kpis" aria-label="Project facts">
+            <div class="kpi"><strong>15 × 15</strong><span>fog-of-war board</span></div>
+            <div class="kpi"><strong>3</strong><span>hero classes</span></div>
+            <div class="kpi"><strong>9</strong><span>heroes in heroes.csv</span></div>
+            <div class="kpi"><strong>299</strong><span>JUnit 4 tests</span></div>
+          </div>
+          <div class="button-row">
+            <a class="button primary" href="#play">Start a game</a>
+            <a class="button" href="https://github.com/andrew-abdelmalak/cs4-game">View the repository</a>
+          </div>
+          <p class="engine-note"><strong>What is real:</strong> the board state and actions call the unchanged Java engine compiled to JavaScript with TeaVM. <strong>What is new:</strong> this HTML interface and its thin browser adapter. If the generated module is not present, the board switches to a clearly labelled recording of the Java <code>--demo</code> run.</p>
+        </div>
+
+        <div class="play-card" id="play" aria-labelledby="play-title">
+          <div class="play-head">
+            <h2 id="play-title">Playable engine slice</h2>
+            <span class="status" id="engine-status" role="status">Loading browser module…</span>
+          </div>
+          <div class="play-body">
+            <div class="board-shell">
+              <div class="board" id="board" role="grid" aria-label="15 by 15 game board"></div>
+              <div class="legend" aria-label="Board legend">
+                <span><b>H</b> Hero</span><span><b>Z</b> Zombie</span><span><b>V</b> Vaccine</span><span><b>S</b> Supply</span><span><b>T</b> Trap</span><span><b>#</b> Fog</span>
+                <button class="reveal" id="reveal" type="button" aria-pressed="false">Show hidden layout</button>
+              </div>
+              <p class="mini-note" id="board-note">Click a character cell to target it. Keyboard: arrows or WASD move, T targets the nearest visible character, X attacks, C cures, U uses a special, E ends the turn.</p>
+            </div>
+            <aside class="hud" aria-label="Game controls and status">
+              <div class="hud-box" aria-live="polite">
+                <dl class="hud-grid">
+                  <dt>Active hero</dt><dd id="hud-name">Loading…</dd>
+                  <dt>Class</dt><dd id="hud-class">Loading…</dd>
+                  <dt>Position</dt><dd id="hud-pos">(0, 0)</dd>
+                  <dt>HP</dt><dd id="hud-hp">0 / 0</dd>
+                  <dt>Actions</dt><dd id="hud-ap">0 / 0</dd>
+                  <dt>Inventory</dt><dd id="hud-inventory">0 V · 0 S</dd>
+                  <dt>Turn</dt><dd id="hud-turn">0</dd>
+                  <dt>Board count</dt><dd id="hud-counts">0 H · 0 Z</dd>
+                </dl>
+              </div>
+              <div class="hero-picker" id="hero-picker" aria-label="Starting or active hero">
+                <h3>Choose a starting hero</h3>
+              </div>
+              <div class="controls" aria-label="Game actions">
+                <button class="control" type="button" data-action="UP">↑ Up</button>
+                <button class="control" type="button" data-action="DOWN">↓ Down</button>
+                <button class="control" type="button" data-action="LEFT">← Left</button>
+                <button class="control" type="button" data-action="RIGHT">Right →</button>
+                <button class="control" type="button" data-action="ATTACK">Attack</button>
+                <button class="control" type="button" data-action="CURE">Cure</button>
+                <button class="control" type="button" data-action="SPECIAL">Special</button>
+                <button class="control primary" type="button" data-action="END">End turn</button>
+                <button class="control control-wide" type="button" id="reset">New game</button>
+              </div>
+              <div class="log-box" id="log" role="log" aria-live="polite" aria-label="Engine action log"></div>
+              <div class="record-controls" id="record-controls" aria-label="Recorded Java run controls">
+                <button class="control" type="button" id="record-prev">Previous</button>
+                <button class="control" type="button" id="record-next">Next</button>
+                <button class="control" type="button" id="record-reset">Start recording</button>
+              </div>
+            </aside>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="rules" aria-labelledby="rules-title">
+      <div class="wrap section-grid">
+        <div>
+          <span class="eyebrow">The turn loop</span>
+          <h2 id="rules-title">Every action has a contract.</h2>
+          <p class="lede">The engine checks preconditions before changing the board. Illegal moves raise checked domain exceptions, and the log above exposes those messages when you try one.</p>
+          <ol class="rule-list">
+            <li>Move one cell in a cardinal direction for 1 action point.</li>
+            <li>Attack an adjacent zombie for 1 action point. The target answers with half its attack damage.</li>
+            <li>Cure an adjacent zombie with a vaccine for 1 action point, recruiting an unused hero.</li>
+            <li>Use a supply at 0 action points for a class-specific special.</li>
+            <li>End the turn. Zombies act, fog resets around living heroes, action points refresh, and one zombie spawns.</li>
+          </ol>
+        </div>
+        <div class="table-wrap" role="region" aria-label="Engine actions" tabindex="0">
+          <table>
+            <thead><tr><th>Action</th><th class="num">AP</th><th>Rule</th><th>Failure type</th></tr></thead>
+            <tbody>
+              <tr><td>Move</td><td class="num">1</td><td>Four cardinal directions. Collectibles are picked up and traps trigger on entry.</td><td><code>MovementException</code></td></tr>
+              <tr><td>Attack</td><td class="num">1</td><td>Targets an adjacent zombie. Fighters can make free attacks after their special.</td><td><code>InvalidTargetException</code></td></tr>
+              <tr><td>Cure</td><td class="num">1</td><td>Uses a vaccine on an adjacent zombie and recruits from the unused roster.</td><td><code>NoAvailableResourcesException</code></td></tr>
+              <tr><td>Special</td><td class="num">0</td><td>Consumes a supply. Fighter: free attacks. Medic: full heal. Explorer: full-map visibility.</td><td><code>NoAvailableResourcesException</code></td></tr>
+              <tr><td>End turn</td><td class="num">0</td><td>Resolves the zombie phase and refreshes the next hero turn.</td><td><code>NotEnoughActionsException</code></td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <section id="architecture" aria-labelledby="architecture-title">
+      <div class="wrap">
+        <div class="section-grid">
+          <div>
+            <span class="eyebrow">Inside the code</span>
+            <h2 id="architecture-title">A small engine with clear boundaries.</h2>
+            <p class="lede">The engine coordinates five Java packages. Characters own combat and action rules, cells own board representation, collectibles own inventory effects, and checked exceptions guard the action boundary.</p>
+            <div class="architecture-grid">
+              <img class="diagram diagram-light" src="assets/architecture.svg" width="880" height="420" alt="Architecture diagram connecting engine, characters, world cells, collectibles, and exceptions">
+              <img class="diagram diagram-dark" src="assets/architecture-dark.svg" width="880" height="420" alt="Dark architecture diagram connecting engine, characters, world cells, collectibles, and exceptions">
+              <img class="diagram diagram-light" src="assets/turn-loop.svg" width="880" height="270" alt="Turn loop diagram from game start through actions, end turn, and win or lose evaluation">
+              <img class="diagram diagram-dark" src="assets/turn-loop-dark.svg" width="880" height="270" alt="Dark turn loop diagram from game start through actions, end turn, and win or lose evaluation">
+            </div>
+          </div>
+          <div>
+            <div class="code-card">
+              <h3>The public build</h3>
+              <pre><code>mvn clean test
+mvn -q exec:java -Dexec.args="--demo"
+mvn -Pteavm clean package</code></pre>
+              <p class="mini-note">The first command runs the 299-test suite. The second runs the Java terminal walkthrough. The optional TeaVM profile compiles the adapter and reachable engine classes for the page.</p>
+            </div>
+            <div class="code-card" style="margin-top:1rem">
+              <h3>Roster loaded from heroes.csv</h3>
+              <div class="table-wrap" role="region" aria-label="Hero roster" tabindex="0">
+                <table>
+                  <thead><tr><th>Hero</th><th>Class</th><th class="num">HP</th><th class="num">AP</th><th class="num">ATK</th></tr></thead>
+                  <tbody>
+                    <tr><td>Joel Miller</td><td>Fighter</td><td class="num">140</td><td class="num">5</td><td class="num">30</td></tr>
+                    <tr><td>Ellie Williams</td><td>Medic</td><td class="num">110</td><td class="num">6</td><td class="num">15</td></tr>
+                    <tr><td>Tess</td><td>Explorer</td><td class="num">80</td><td class="num">6</td><td class="num">20</td></tr>
+                    <tr><td>Riley Abel</td><td>Explorer</td><td class="num">90</td><td class="num">5</td><td class="num">25</td></tr>
+                    <tr><td>Tommy Miller</td><td>Explorer</td><td class="num">95</td><td class="num">5</td><td class="num">25</td></tr>
+                    <tr><td>Bill</td><td>Medic</td><td class="num">100</td><td class="num">7</td><td class="num">10</td></tr>
+                    <tr><td>David</td><td>Fighter</td><td class="num">150</td><td class="num">4</td><td class="num">35</td></tr>
+                    <tr><td>Henry Burell</td><td>Medic</td><td class="num">105</td><td class="num">6</td><td class="num">15</td></tr>
+                    <tr><td>Andrew Beda</td><td>Explorer</td><td class="num">3</td><td class="num">1</td><td class="num">99</td></tr>
+                  </tbody>
+                </table>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="validation" aria-labelledby="validation-title">
+      <div class="wrap section-grid">
+        <div>
+          <span class="eyebrow">Evidence</span>
+          <h2 id="validation-title">The repository is the source of truth.</h2>
+          <p class="lede">The Java build runs 299 JUnit 4 tests and compiles the main sources with all lint warnings treated as errors. The site adds a browser adapter and a static interface, not new game rules.</p>
+          <div class="honesty"><strong>Limits:</strong> no art, sound, save system, or desktop GUI. The game remains a single-hero turn flow as implemented by the engine. Random placements and zombie actions stay random in the real browser build.</div>
+        </div>
+        <div class="table-wrap" role="region" aria-label="Validation evidence" tabindex="0">
+          <table>
+            <thead><tr><th>Check</th><th>Result</th><th>Source</th></tr></thead>
+            <tbody>
+              <tr><td>Full Java test suite</td><td><strong>299 passing</strong></td><td><code>mvn clean test</code></td></tr>
+              <tr><td>Compiler lint</td><td><strong>0 warnings</strong></td><td><code>javac -Xlint:all -Werror</code></td></tr>
+              <tr><td>Browser engine</td><td>TeaVM profile</td><td><code>teavm-src/web/GameAdapter.java</code></td></tr>
+              <tr><td>Board rules</td><td>Unchanged engine</td><td><code>src/engine</code>, <code>src/model</code></td></tr>
+              <tr><td>Fallback mode</td><td>Recorded Java run</td><td><code>site/assets/recorded-run.js</code></td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <section id="team" aria-labelledby="team-title">
+      <div class="wrap section-grid">
+        <div>
+          <span class="eyebrow">Team</span>
+          <h2 id="team-title">Built together, credited plainly.</h2>
+          <p class="lede">We built the project as a two-person team. The repository and this site credit both contributors without assigning roles that are not documented.</p>
+          <div class="team">
+            <div class="person"><strong>Andrew Abdelmalak</strong><span><a href="https://github.com/andrew-abdelmalak">@andrew-abdelmalak</a></span></div>
+            <div class="person"><strong>Youssef Ramy Farid</strong><span><a href="https://github.com/youssefrfarid">@youssefrfarid</a></span></div>
+          </div>
+        </div>
+        <div>
+          <h3>Run the repository yourself</h3>
+          <pre><code>git clone https://github.com/andrew-abdelmalak/cs4-game.git
+cd cs4-game
+mvn clean test
+mvn -q exec:java -Dexec.args="--demo"
+mvn -Pteavm clean package</code></pre>
+          <p class="mini-note">The GitHub Pages workflow runs the TeaVM profile in CI and copies the generated module beside this page.</p>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="wrap">The Last of Us: Legacy · cs4-game · <a href="https://github.com/andrew-abdelmalak/cs4-game">Source on GitHub</a> · MIT License</div>
+  </footer>
+
+  <script src="assets/recorded-run.js"></script>
+  <script type="module" src="app.js"></script>
+</body>
+</html>
