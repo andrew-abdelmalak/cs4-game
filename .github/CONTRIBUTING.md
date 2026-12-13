@@ -1,10 +1,10 @@
-# Contributing to cs4-game
+# Contributing to last-of-us-legacy
 
 Bug reports, test additions, and documentation fixes are welcome. For larger changes, open an issue first so we can agree on the scope.
 
 ## Before you start
 
-- Search [existing issues](https://github.com/andrew-abdelmalak/cs4-game/issues) to avoid duplicates.
+- Search [existing issues](https://github.com/andrew-abdelmalak/last-of-us-legacy/issues) to avoid duplicates.
 - By participating, you agree to follow the [Code of Conduct](CODE_OF_CONDUCT.md).
 
 ## Set up your environment
@@ -12,8 +12,8 @@ Bug reports, test additions, and documentation fixes are welcome. For larger cha
 Requirements: Java 17 (JDK 17 or later) and Apache Maven 3.9+.
 
 ```bash
-git clone https://github.com/andrew-abdelmalak/cs4-game.git
-cd cs4-game
+git clone https://github.com/andrew-abdelmalak/last-of-us-legacy.git
+cd last-of-us-legacy
 mvn test-compile
 ```
 
@@ -46,7 +46,7 @@ Use [Conventional Commits](https://www.conventionalcommits.org/en/v1.0.0/): `typ
 
 ## Report a bug or request a feature
 
-Use the [issue forms](https://github.com/andrew-abdelmalak/cs4-game/issues/new/choose). For security problems, follow [SECURITY.md](SECURITY.md) instead. Never report vulnerabilities in a public issue.
+Use the [issue forms](https://github.com/andrew-abdelmalak/last-of-us-legacy/issues/new/choose). For security problems, follow [SECURITY.md](SECURITY.md) instead. Never report vulnerabilities in a public issue.
 
 ## License
 

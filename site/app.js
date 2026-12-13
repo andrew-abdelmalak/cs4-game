@@ -21,7 +21,7 @@ const status = el("engine-status");
 const logBox = el("log");
 const picker = el("hero-picker");
 const recordControls = el("record-controls");
-const recordedFrames = window.CS4 && Array.isArray(window.CS4.RUN) ? window.CS4.RUN : [];
+const recordedFrames = window.LOUL && Array.isArray(window.LOUL.RUN) ? window.LOUL.RUN : [];
 el("theme").textContent = document.documentElement.dataset.theme === "dark" ? "Light" : "Dark";
 
 function setStatus(text, real) {
@@ -293,7 +293,7 @@ function updateRecorded(step) {
 function toggleTheme() {
   const next = document.documentElement.dataset.theme === "dark" ? "light" : "dark";
   document.documentElement.dataset.theme = next;
-  try { localStorage.setItem("cs4-theme", next); } catch (ignored) {}
+  try { localStorage.setItem("loul-theme", next); } catch (ignored) {}
   el("theme").textContent = next === "dark" ? "Light" : "Dark";
 }
 

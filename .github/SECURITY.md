@@ -8,7 +8,7 @@ Only the latest release receives security fixes.
 
 Do not report security problems in public issues or pull requests.
 
-Report them privately through [GitHub private vulnerability reporting](https://github.com/andrew-abdelmalak/cs4-game/security/advisories/new).
+Report them privately through [GitHub private vulnerability reporting](https://github.com/andrew-abdelmalak/last-of-us-legacy/security/advisories/new).
 
 Include:
 

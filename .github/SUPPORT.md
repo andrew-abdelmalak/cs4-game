@@ -8,7 +8,7 @@ Please do not open an issue for a usage question. Issues are for bugs and featur
 
 ## Bugs and feature requests
 
-Use the [issue forms](https://github.com/andrew-abdelmalak/cs4-game/issues/new/choose).
+Use the [issue forms](https://github.com/andrew-abdelmalak/last-of-us-legacy/issues/new/choose).
 
 ## Security problems
 
