@@ -6,7 +6,7 @@ A turn-based zombie survival game engine in Java 17 with a 15 × 15 fog-of-war g
 [![CodeQL](https://github.com/andrew-abdelmalak/cs4-game/actions/workflows/codeql.yml/badge.svg)](https://github.com/andrew-abdelmalak/cs4-game/actions/workflows/codeql.yml)
 [![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](LICENSE)
 
-We built the core engine as a two-person team (**Andrew Abdelmalak** and **Youssef Ramy Farid**) for the German University in Cairo course **CSEN 401: Computer Programming Lab** (Spring 2023), then added a Maven build, a terminal demo runner, and gameplay tests for portfolio sharing.
+We built the core engine as a two-person team (**Andrew Abdelmalak** and **Youssef Ramy Farid**) for an undergraduate Java object-oriented programming project at the German University in Cairo (Spring 2023), then added a Maven build, a terminal demo runner, and gameplay tests for portfolio sharing.
 
 ## Quick start
 
@@ -135,7 +135,7 @@ The codebase separates engine coordination, character hierarchy, board cells, co
 
 - **Static game state and reflection tests:** `Game` exposes `public static` collections (`availableHeroes`, `heroes`, `zombies`, `map`) because the course grading suites (`M1PublicTests` and `M2PublicTests`) read and mutate those exact fields via Java reflection.
 - **Coordinate fallback in combat, heal, and cure:** `Character.attack()`, `Hero.cure()`, and `Medic.useSpecial()` keep a `Game.isAdjacent()` coordinate fallback in addition to scanning `Game.map` because several unit tests set character locations directly without inserting characters into `Game.map`.
-- **Console runner only:** This repository covers Milestones 1 and 2 (the engine and test suites) plus `ConsoleMain`; a desktop GUI (JavaFX/Swing) is outside the scope of this repository.
+- **Console runner only:** This repository covers the core game engine, unit test suites, and `ConsoleMain`; a desktop GUI (JavaFX/Swing) is outside the scope of this repository.
 
 ## Hero roster (`heroes.csv`)
 
@@ -158,7 +158,7 @@ Schema: `Name,Type,MaxHP,MaxActions,AttackDmg` (valid `Type` codes: `FIGH`, `MED
 - **Andrew Abdelmalak** ([@andrew-abdelmalak](https://github.com/andrew-abdelmalak)): Mechatronics Engineering, German University in Cairo
 - **Youssef Ramy Farid** ([@youssefrfarid](https://github.com/youssefrfarid)): Computer Science, German University in Cairo
 
-The course instructors for **CSEN 401: Computer Programming Lab** at the German University in Cairo provided the public milestone suites (`M1PublicTests` and `M2PublicTests`).
+The German University in Cairo Computer Programming Lab instructors provided the public specification test suites (`M1PublicTests` and `M2PublicTests`).
 
 ## Contributing, security, and license
 
