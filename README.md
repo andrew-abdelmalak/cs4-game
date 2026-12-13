@@ -66,6 +66,19 @@ Legend: H=Hero  Z=Zombie  V=Vaccine  S=Supply  .=Empty  #=Fog
 
 </details>
 
+## Run the desktop game
+
+A Swing desktop GUI (`views` and `controller` packages) plays the same engine: fog-of-war map, hero selection, move, attack, cure, special, end turn, hero stats and an action log. Build the jar and start it:
+
+```bash
+mvn -q package -DskipTests
+java -jar target/last-of-us-legacy-1.1.0.jar
+```
+
+Keys: arrows or WASD move, `Space` attack, `C` cure, `E` special, `Enter` end turn, `Tab` cycle heroes. Click a hero to select it and a zombie to target it.
+
+![Desktop GUI](assets/gui-screenshot.png)
+
 ## Game mechanics
 
 | Property | Value |
