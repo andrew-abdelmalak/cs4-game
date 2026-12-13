@@ -183,13 +183,13 @@ public class BoardPanel extends JPanel {
             Hero selected, Zombie targetedZombie, Character currentTarget) {
         if (cell == null || !cell.isVisible()) {
             Sprites.draw(g2, Sprites.fog(variant), px, py, tileSize);
-            g2.setColor(new Color(0x131d17));
+            g2.setColor(new Color(0x0b100d));
             g2.drawRect(px, py, tileSize, tileSize);
             return;
         }
 
         Sprites.draw(g2, Sprites.ground(variant), px, py, tileSize);
-        g2.setColor(new Color(0x1f3125));
+        g2.setColor(new Color(0x5a7d67));
         g2.drawRect(px, py, tileSize, tileSize);
 
         if (cell instanceof CollectibleCell) {

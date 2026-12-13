@@ -16,8 +16,14 @@ import javax.swing.SwingUtilities;
 import javax.swing.UIManager;
 
 import controller.GameController;
+import engine.Game;
 import model.characters.Direction;
 import model.characters.Hero;
+import model.characters.Zombie;
+import model.collectibles.Vaccine;
+import model.world.Cell;
+import model.world.CharacterCell;
+import model.world.CollectibleCell;
 
 /**
  * Desktop Swing entry point for The Last of Us: Legacy, supporting an optional {@code --screenshot <path>} flag.
@@ -77,15 +83,51 @@ public final class GuiMain {
         frame.setVisible(true);
 
         if (screenshotPath != null) {
-            List<Hero> choices = controller.startingChoices();
-            if (!choices.isEmpty()) {
-                controller.start(choices.get(0));
-                controller.move(Direction.UP);
-                controller.move(Direction.RIGHT);
+            try {
+                prepareShowcase(controller);
+            } catch (Exception e) {
+                showError("Could not prepare the screenshot state:\n" + e.getMessage());
+                System.exit(1);
+                return;
             }
             frame.validate();
             SwingUtilities.invokeLater(() -> captureAndExit(frame, screenshotPath));
         }
+    }
+
+    /** Starts a game and reveals a region holding zombies, a vaccine and a supply, for README screenshots. */
+    private static void prepareShowcase(GameController controller) throws Exception {
+        for (int attempt = 0; attempt < 500; attempt++) {
+            controller.newGame();
+            List<Hero> choices = controller.startingChoices();
+            controller.start(choices.get(0));
+            int zombies = 0;
+            int vaccines = 0;
+            int supplies = 0;
+            for (int x = 0; x < Game.MAP_SIZE; x++) {
+                for (int y = 0; y < Game.MAP_SIZE; y++) {
+                    if (x + y > 17) {
+                        continue;
+                    }
+                    Cell cell = Game.map[x][y];
+                    cell.setVisible(true);
+                    if (cell instanceof CharacterCell && ((CharacterCell) cell).getCharacter() instanceof Zombie) {
+                        zombies++;
+                    } else if (cell instanceof CollectibleCell) {
+                        if (((CollectibleCell) cell).getCollectible() instanceof Vaccine) {
+                            vaccines++;
+                        } else {
+                            supplies++;
+                        }
+                    }
+                }
+            }
+            if (zombies >= 3 && vaccines >= 1 && supplies >= 1) {
+                controller.move(Direction.UP);
+                return;
+            }
+        }
+        throw new IllegalStateException("No suitable showcase map found");
     }
 
     private static String resolveHeroesCsv() throws IOException {

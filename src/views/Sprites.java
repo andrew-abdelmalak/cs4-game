@@ -272,9 +272,9 @@ public final class Sprites {
         put(map, 'k', 0x101712); put(map, 'g', 0x2d4a36); put(map, 'l', 0x7db88f);
         put(map, 's', 0xd8b694); put(map, 'h', 0x523b28); put(map, 'b', 0x6c7f7c);
         put(map, 'c', 0xa3b8b4); put(map, 'e', 0xe06d4c); put(map, 'o', 0x8a6121);
-        put(map, 'z', 0x6f8270); put(map, 'd', 0x425245); put(map, 't', 0x141f18);
-        put(map, 'u', 0x1b2920); put(map, 'v', 0x23352a); put(map, 'n', 0x111a14);
-        put(map, 'p', 0x080c0a);
+        put(map, 'z', 0x6f8270); put(map, 'd', 0x425245); put(map, 't', 0x2e4636);
+        put(map, 'u', 0x365040); put(map, 'v', 0x3d5a48); put(map, 'n', 0x050806);
+        put(map, 'p', 0x020302);
         map.put('m', Theme.MOSS); map.put('a', Theme.ACCENT); map.put('w', Theme.TEXT);
         map.put('r', Theme.RUST); map.put('y', Theme.AMBER);  map.put('f', Theme.FOG);
         return map;

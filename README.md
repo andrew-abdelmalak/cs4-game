@@ -79,6 +79,8 @@ Keys: arrows or WASD move, `Space` attack, `C` cure, `E` special, `Enter` end tu
 
 ![Desktop GUI](assets/gui-screenshot.png)
 
+This is a fan course project (CSEN 401, GUC). It is not affiliated with or endorsed by Naughty Dog or Sony.
+
 ## Game mechanics
 
 | Property | Value |
