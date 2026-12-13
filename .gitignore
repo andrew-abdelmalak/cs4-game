@@ -47,3 +47,4 @@ test_*.csv
 *.zip
 *.tar.gz
 *.rar
+build/
