@@ -104,6 +104,7 @@ function cellFor(view, row, column) {
 }
 
 function renderBoard(view) {
+  const focused = board.contains(document.activeElement) ? document.activeElement.dataset : null;
   board.replaceChildren();
   for (let row = N - 1; row >= 0; row -= 1) {
     for (let column = 0; column < N; column += 1) {
@@ -121,6 +122,7 @@ function renderBoard(view) {
       button.setAttribute("aria-label", "Row " + row + ", column " + column + ", " + cellLabel(shownKind, hidden));
       button.addEventListener("click", () => targetCell(row, column, cell));
       board.appendChild(button);
+      if (focused && focused.row === String(row) && focused.column === String(column)) button.focus();
     }
   }
 }
