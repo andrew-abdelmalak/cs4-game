@@ -1,6 +1,6 @@
 # The Last of Us: Legacy
 
-A turn-based zombie survival game engine in Java 17 with a 15 × 15 fog-of-war grid, three hero classes, a terminal runner, and 299 JUnit 4 tests.
+A turn-based zombie survival game engine in Java 17 with a 15 × 15 fog-of-war grid, three hero classes, a terminal runner, and 317 JUnit 4 tests.
 
 [![Build](https://github.com/andrew-abdelmalak/last-of-us-legacy/actions/workflows/build.yml/badge.svg)](https://github.com/andrew-abdelmalak/last-of-us-legacy/actions/workflows/build.yml)
 [![CodeQL](https://github.com/andrew-abdelmalak/last-of-us-legacy/actions/workflows/codeql.yml/badge.svg)](https://github.com/andrew-abdelmalak/last-of-us-legacy/actions/workflows/codeql.yml)
@@ -12,7 +12,7 @@ We built the core engine as a two-person team (**Andrew Abdelmalak** and **Youss
 
 Prerequisites: Java 17 (JDK 17 or later) and Apache Maven 3.9+.
 
-Run the full 299-test JUnit 4 suite:
+Run the full 317-test JUnit 4 suite:
 
 ```bash
 git clone https://github.com/andrew-abdelmalak/last-of-us-legacy.git
@@ -72,7 +72,7 @@ A Swing desktop GUI (`views` and `controller` packages) plays the same engine: f
 
 ```bash
 mvn -q package -DskipTests
-java -jar target/last-of-us-legacy-1.1.0.jar
+java -jar target/last-of-us-legacy-1.2.0.jar
 ```
 
 Keys: arrows or WASD move, `Space` attack, `C` cure, `E` special, `Enter` end turn, `Tab` cycle heroes. Click a hero to select it and a zombie to target it.
@@ -143,7 +143,7 @@ The codebase separates engine coordination, character hierarchy, board cells, co
     │   ├── characters/       # Character, Hero, Fighter, Medic, Explorer, Zombie, Direction
     │   ├── collectibles/     # Collectible interface, Vaccine, Supply
     │   └── world/            # Cell, CharacterCell, CollectibleCell, TrapCell
-    └── tests/                # M1PublicTests (169), M2PublicTests (120), EngineGameplayTest (10)
+    └── tests/                # M1PublicTests (169), M2PublicTests (120), EngineGameplayTest (10), GameControllerTest (18)
 ```
 
 ### Design constraints and limitations
