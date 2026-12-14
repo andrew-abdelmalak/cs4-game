@@ -223,7 +223,7 @@
             <div class="kpi"><strong>15 × 15</strong><span>fog-of-war board</span></div>
             <div class="kpi"><strong>3</strong><span>hero classes</span></div>
             <div class="kpi"><strong>9</strong><span>heroes in heroes.csv</span></div>
-            <div class="kpi"><strong>299</strong><span>JUnit 4 tests</span></div>
+            <div class="kpi"><strong>317</strong><span>JUnit 4 tests</span></div>
           </div>
           <div class="button-row">
             <a class="button primary" href="#play">Start a game</a>
@@ -334,7 +334,7 @@
               <pre><code>mvn clean test
 mvn -q exec:java -Dexec.args="--demo"
 mvn -Pteavm clean package</code></pre>
-              <p class="mini-note">The first command runs the 299-test suite. The second runs the Java terminal walkthrough. The optional TeaVM profile compiles the adapter and reachable engine classes for the page.</p>
+              <p class="mini-note">The first command runs the 317-test suite. The second runs the Java terminal walkthrough. The optional TeaVM profile compiles the adapter and reachable engine classes for the page.</p>
             </div>
             <div class="code-card" style="margin-top:1rem">
               <h3>Roster loaded from heroes.csv</h3>
@@ -365,14 +365,14 @@ mvn -Pteavm clean package</code></pre>
         <div>
           <span class="eyebrow">Evidence</span>
           <h2 id="validation-title">The repository is the source of truth.</h2>
-          <p class="lede">The Java build runs 299 JUnit 4 tests and compiles the main sources with all lint warnings treated as errors. The site adds a browser adapter and a static interface, not new game rules.</p>
+          <p class="lede">The Java build runs 317 JUnit 4 tests and compiles the main sources with all lint warnings treated as errors. The site adds a browser adapter and a static interface, not new game rules.</p>
           <div class="honesty"><strong>Limits:</strong> no art, sound, save system, or desktop GUI. The game remains a single-hero turn flow as implemented by the engine. Random placements and zombie actions stay random in the real browser build.</div>
         </div>
         <div class="table-wrap" role="region" aria-label="Validation evidence" tabindex="0">
           <table>
             <thead><tr><th>Check</th><th>Result</th><th>Source</th></tr></thead>
             <tbody>
-              <tr><td>Full Java test suite</td><td><strong>299 passing</strong></td><td><code>mvn clean test</code></td></tr>
+              <tr><td>Full Java test suite</td><td><strong>317 passing</strong></td><td><code>mvn clean test</code></td></tr>
               <tr><td>Compiler lint</td><td><strong>0 warnings</strong></td><td><code>javac -Xlint:all -Werror</code></td></tr>
               <tr><td>Browser engine</td><td>TeaVM profile</td><td><code>teavm-src/web/GameAdapter.java</code></td></tr>
               <tr><td>Board rules</td><td>Unchanged engine</td><td><code>src/engine</code>, <code>src/model</code></td></tr>
